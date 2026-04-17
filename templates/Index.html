@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistema de Controle de Estoque</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <h1>📦 Controle de Estoque</h1>
+      <p class="descricao">
+        Cadastre produtos e acompanhe a quantidade disponível.
+      </p>
+
+      <form action="/cadastrar" method="post">
+        <div class="grupo-form">
+          <label for="nome">Nome do produto</label>
+          <input
+            type="text"
+            id="nome"
+            name="nome"
+            placeholder="Digite o nome do produto"
+          />
+        </div>
+
+        <div class="linha">
+          <div class="grupo-form">
+            <label for="codigo">Código do produto</label>
+            <input
+              type="text"
+              id="codigo"
+              name="codigo"
+              placeholder="Digite o código"
+            />
+          </div>
+
+          <div class="grupo-form">
+            <label for="quantidade">Quantidade</label>
+            <input
+              type="number"
+              id="quantidade"
+              name="quantidade"
+              min="0"
+              placeholder="Digite a quantidade"
+            />
+          </div>
+        </div>
+
+        <div class="grupo-form">
+          <label for="preco">Preço</label>
+          <input
+            type="number"
+            id="preco"
+            name="preco"
+            step="0.01"
+            min="0"
+            placeholder="Digite o preço"
+          />
+        </div>
+
+        <div class="botoes">
+          <button type="submit" class="btn-cadastrar">Cadastrar Produto</button>
+          <button type="button" class="btn-listar">Listar Produtos</button>
+        </div>
+      </form>
+
+      <section class="resumo">
+        <h2>Resumo do Estoque</h2>
+        <p><strong>Total de produtos cadastrados:</strong> ____</p>
+        <p><strong>Valor total em estoque:</strong> R$ ____</p>
+      </section>
+
+      <section class="lista-produtos">
+        <h2>Produtos Cadastrados</h2>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Código</th>
+              <th>Quantidade</th>
+              <th>Preço</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for p in produtos %}
+            <tr class="{{ 'baixo-estoque' if p.quantidade < 5 }}">
+              <td>{{p.nome}}</td>
+              <td>{{p.codigo}}</td>
+              <td>
+                <a href="/editar/{{ loop.index0 }}/diminuir" class="btn-editar"
+                  >-</a
+                >
+                {{ p.quantidade }}
+                <a href="/editar/{{ loop.index0 }}/aumentar" class="btn-editar"
+                  >+</a
+                >
+                {% if p.quantidade < 5%}
+                <br /><small style="color: red">ESTOQUE BAIXO!</small>
+                {% endif %}
+              </td>
+              <td>R$ {{ "%.2f"|format(p.preco)}}</td>
+              <td>R$ {{"%.2f"|format(p.total_item)}}</td>
+              <td>
+                <a href="/remover/{{ loop.index0 }}" class="btn-excluir"
+                  >Excluir</a
+                >
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
+      <div class="total_geral">
+        Total em Estoque: <strong>R$ {{ "%.2f"|format(total_geral) }}</strong>
+      </div>
+    </div>
+  </body>
+</html>
