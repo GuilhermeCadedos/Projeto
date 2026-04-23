@@ -45,14 +45,21 @@ def editar(indice, acao):
         return redirect('/')
 
 @app.route("/")
-def pesquisar():
-    termo = request.args.get("nome", "").lower
+def pesquisaProdutos():
+    # Captura o termo de busca e remove espaços extras
+    termo = request.args.get("busca", "").strip().lower()
+    
     if termo:
-        produtos_filtrados = [p for p in estoque if termo in p['nome'].lower()]
+        # Filtra: o termo está no nome OU o termo está no código?
+        produtos_filtrados = [
+            p for p in estoque 
+            if termo in p['nome'].lower() or termo in str(p['codigo']).lower()
+        ]
     else:
+        # Se não houver busca, mostra tudo
         produtos_filtrados = estoque
 
-    # Calculamos o total apenas dos produtos que estão aparecendo na tela
+    # Recalcula o resumo baseado no que está sendo exibido
     total_geral = sum(p['total_item'] for p in produtos_filtrados)
     
     return render_template("index.html", produtos=produtos_filtrados, total_geral=total_geral)

@@ -87,8 +87,13 @@
 
       <section class="resumo">
         <h2>Resumo do Estoque</h2>
-        <p><strong>Total de produtos cadastrados:</strong> ____</p>
-        <p><strong>Valor total em estoque:</strong> R$ ____</p>
+        <p>
+          <strong>Total de produtos exibidos:</strong> {{ produtos|length }}
+        </p>
+        <p>
+          <strong>Valor total exibido:</strong> R$ {{ "%.2f"|format(total_geral)
+          }}
+        </p>
       </section>
 
       <section class="lista-produtos">
